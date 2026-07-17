@@ -22,6 +22,8 @@ val PureBlackKey = booleanPreferencesKey("pureBlack")
 val PureBlackMiniPlayerKey = booleanPreferencesKey("pureBlackMiniPlayer")
 val MiniPlayerOutlineKey = booleanPreferencesKey("miniPlayerOutline")
 val MiniPlayerBackgroundStyleKey = stringPreferencesKey("miniPlayerBackgroundStyle")
+val AnimeModeEnabledKey = booleanPreferencesKey("animeModeEnabled")
+val AnimeModeSelectedThemeKey = stringPreferencesKey("animeModeSelectedTheme")
 
 enum class MiniPlayerBackgroundStyle {
     DEFAULT,

@@ -1,0 +1,24 @@
+Fonts used by Anime Mode
+=========================
+
+All fonts below are sourced from the Google Fonts repository
+(https://github.com/google/fonts) and are licensed under the
+SIL Open Font License, Version 1.1 (https://openfontlicense.org).
+They are free to embed, modify, and redistribute as part of this
+application.
+
+- Black Ops One  -> black_ops_one.ttf  (Attack on Titan theme)
+- Yuji Syuku         -> yuji_syuku.ttf     (Demon Slayer theme)
+- Stalinist One     -> stalinist_one.ttf  (Jujutsu Kaisen theme)
+- Bangers           -> bangers.ttf        (One Piece theme)
+- Rampart One       -> rampart_one.ttf    (My Hero Academia theme)
+- Anton             -> anton.ttf          (Naruto theme)
+- Creepster         -> creepster.ttf      (Death Note theme)
+- Baloo 2           -> baloo2.ttf         (Spy x Family theme)
+
+None of these are the actual title-logo typefaces used by the shows
+themselves (those are typically bespoke or licensed lettering, not
+freely redistributable) - they're free fonts chosen to evoke each
+show's title-card mood.
+
+Full OFL 1.1 text: https://openfontlicense.org

@@ -568,6 +568,16 @@
     <string name="turntable_widget_description">Circular music widget with play and like controls</string>
     <string name="widget_music_player">Music Player</string>
     <string name="widget_turntable">Turntable</string>
+    <string name="widget_quick_actions">Quick Actions</string>
+    <string name="widget_quick_actions_description">Shuffle, like, and repeat shortcuts without opening the app</string>
+    <string name="anime_mode">Anime Mode</string>
+    <string name="anime_mode_description">Theme the app\'s colors, fonts, and player background around a chosen anime</string>
+    <string name="anime_mode_choose_anime">Choose your anime</string>
+    <string name="anime_mode_background_image">Background image</string>
+    <string name="anime_mode_choose_background_image">Choose background image</string>
+    <string name="anime_mode_remove_background_image">Remove background image</string>
+    <string name="anime_mode_background_image_set">Custom image set for the player background</string>
+    <string name="anime_mode_background_image_none">No image set - pick one from your gallery</string>
 
     <!-- Music Recognizer Widget strings -->
     <string name="widget_recognizer_name">Music Recognizer</string>

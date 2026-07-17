@@ -1,0 +1,72 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Quick Actions Widget - Shuffle, Like, and Repeat shortcuts without opening the app -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@android:id/background"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="horizontal"
+    android:background="@drawable/widget_background"
+    android:paddingStart="10dp"
+    android:paddingEnd="10dp"
+    android:paddingTop="8dp"
+    android:paddingBottom="8dp"
+    android:gravity="center"
+    android:theme="@style/Theme.Widget.Metrolist">
+
+    <!-- Shuffle Button -->
+    <FrameLayout
+        android:layout_width="0dp"
+        android:layout_height="48dp"
+        android:layout_weight="1"
+        android:gravity="center">
+
+        <ImageButton
+            android:id="@+id/widget_quick_shuffle_button"
+            android:layout_width="48dp"
+            android:layout_height="48dp"
+            android:padding="12dp"
+            android:scaleType="fitCenter"
+            android:background="@drawable/widget_primary_button_bg"
+            android:src="@drawable/ic_widget_shuffle_off"
+            android:contentDescription="@string/action_shuffle_on" />
+    </FrameLayout>
+
+    <!-- Like Button -->
+    <FrameLayout
+        android:layout_width="0dp"
+        android:layout_height="48dp"
+        android:layout_weight="1"
+        android:layout_marginStart="8dp"
+        android:layout_marginEnd="8dp"
+        android:gravity="center">
+
+        <ImageButton
+            android:id="@+id/widget_quick_like_button"
+            android:layout_width="48dp"
+            android:layout_height="48dp"
+            android:padding="12dp"
+            android:scaleType="fitCenter"
+            android:background="@drawable/widget_like_button_bg"
+            android:src="@drawable/ic_widget_heart_outline_nav"
+            android:contentDescription="@string/like" />
+    </FrameLayout>
+
+    <!-- Repeat Button -->
+    <FrameLayout
+        android:layout_width="0dp"
+        android:layout_height="48dp"
+        android:layout_weight="1"
+        android:gravity="center">
+
+        <ImageButton
+            android:id="@+id/widget_quick_repeat_button"
+            android:layout_width="48dp"
+            android:layout_height="48dp"
+            android:padding="12dp"
+            android:scaleType="fitCenter"
+            android:background="@drawable/widget_primary_button_bg"
+            android:src="@drawable/ic_widget_repeat_off"
+            android:contentDescription="@string/repeat_mode_off" />
+    </FrameLayout>
+
+</LinearLayout>

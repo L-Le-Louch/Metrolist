@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="ic_launcher_bg_shonen_crimson">#FFD32F2F</color>
+    <color name="ic_launcher_bg_demon_teal">#FF00695C</color>
+    <color name="ic_launcher_bg_cursed_indigo">#FF4527A0</color>
+    <color name="ic_launcher_bg_pirate_azure">#FF0277BD</color>
+    <color name="ic_launcher_bg_hero_scarlet">#FFC62828</color>
+    <color name="ic_launcher_bg_ninja_amber">#FFEF6C00</color>
+    <color name="ic_launcher_bg_notebook_noir">#FF212121</color>
+    <color name="ic_launcher_bg_family_rose">#FFAD1457</color>
+</resources>

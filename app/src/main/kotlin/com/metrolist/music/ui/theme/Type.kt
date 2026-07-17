@@ -125,3 +125,37 @@ val AppTypography = Typography(
         letterSpacing = 0.5.sp
     )
 )
+
+/**
+ * Returns a copy of this Typography with [fontFamily] and [fontWeight] applied to every
+ * text role, and [letterSpacingBoost] added on top of each role's existing letter spacing.
+ * Used by Anime Mode to give each theme a distinct typographic feel.
+ */
+fun Typography.withFont(
+    fontFamily: FontFamily,
+    fontWeight: FontWeight,
+    letterSpacingBoost: Float = 0f,
+): Typography {
+    fun TextStyle.applyFont() = copy(
+        fontFamily = fontFamily,
+        fontWeight = fontWeight,
+        letterSpacing = letterSpacing + letterSpacingBoost.sp,
+    )
+    return copy(
+        displayLarge = displayLarge.applyFont(),
+        displayMedium = displayMedium.applyFont(),
+        displaySmall = displaySmall.applyFont(),
+        headlineLarge = headlineLarge.applyFont(),
+        headlineMedium = headlineMedium.applyFont(),
+        headlineSmall = headlineSmall.applyFont(),
+        titleLarge = titleLarge.applyFont(),
+        titleMedium = titleMedium.applyFont(),
+        titleSmall = titleSmall.applyFont(),
+        bodyLarge = bodyLarge.applyFont(),
+        bodyMedium = bodyMedium.applyFont(),
+        bodySmall = bodySmall.applyFont(),
+        labelLarge = labelLarge.applyFont(),
+        labelMedium = labelMedium.applyFont(),
+        labelSmall = labelSmall.applyFont(),
+    )
+}

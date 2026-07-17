@@ -33,11 +33,15 @@ fun MetrolistTheme(
     darkTheme: Boolean = isSystemInDarkTheme(),
     pureBlack: Boolean = false,
     themeColor: Color = DefaultThemeColor,
+    animeTheme: AnimeTheme? = null,
     content: @Composable () -> Unit,
 ) {
     val context = LocalContext.current
+    // Anime Mode overrides the seed color entirely when active, taking priority over
+    // both the system dynamic color and any custom-picked theme color.
+    val effectiveThemeColor = animeTheme?.seedColor ?: themeColor
     // Determine if system dynamic colors should be used (Android S+ and default theme color)
-    val useSystemDynamicColor = (themeColor == DefaultThemeColor && Build.VERSION.SDK_INT >= Build.VERSION_CODES.S)
+    val useSystemDynamicColor = (animeTheme == null && effectiveThemeColor == DefaultThemeColor && Build.VERSION.SDK_INT >= Build.VERSION_CODES.S)
 
     // Select the appropriate color scheme generation method
     val baseColorScheme = if (useSystemDynamicColor) {
@@ -46,7 +50,7 @@ fun MetrolistTheme(
     } else {
         // Use materialKolor only when a specific seed color is provided
         rememberDynamicColorScheme(
-            seedColor = themeColor, // themeColor is guaranteed non-default here
+            seedColor = effectiveThemeColor, // themeColor is guaranteed non-default here
             isDark = darkTheme,
             specVersion = ColorSpec.SpecVersion.SPEC_2025,
             style = PaletteStyle.TonalSpot // Keep existing style
@@ -62,10 +66,22 @@ fun MetrolistTheme(
         }
     }
 
+    val typography = remember(animeTheme) {
+        if (animeTheme != null) {
+            AppTypography.withFont(
+                fontFamily = animeTheme.fontFamily,
+                fontWeight = animeTheme.fontWeight,
+                letterSpacingBoost = animeTheme.letterSpacingBoost,
+            )
+        } else {
+            AppTypography
+        }
+    }
+
     // Use standard MaterialTheme instead of MaterialExpressiveTheme
     MaterialTheme(
         colorScheme = colorScheme,
-        typography = AppTypography, // Use the defined AppTypography
+        typography = typography,
         content = content
     )
 }

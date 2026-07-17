@@ -152,6 +152,9 @@ import com.metrolist.music.constants.PreferredLyricsProviderKey
 import com.metrolist.music.constants.PureBlackKey
 import com.metrolist.music.constants.SYSTEM_DEFAULT
 import com.metrolist.music.constants.SelectedThemeColorKey
+import com.metrolist.music.constants.AnimeModeEnabledKey
+import com.metrolist.music.constants.AnimeModeSelectedThemeKey
+import com.metrolist.music.constants.EnableDynamicIconKey
 import com.metrolist.music.constants.SimpMusicMigrationDoneKey
 import com.metrolist.music.constants.SlimNavBarHeight
 import com.metrolist.music.constants.SlimNavBarKey
@@ -185,6 +188,8 @@ import com.metrolist.music.ui.screens.settings.ChangelogScreen
 import com.metrolist.music.ui.screens.settings.DarkMode
 import com.metrolist.music.ui.screens.settings.NavigationTab
 import com.metrolist.music.ui.theme.ColorSaver
+import com.metrolist.music.ui.theme.animeThemeById
+import com.metrolist.music.utils.IconUtils
 import com.metrolist.music.ui.theme.DefaultThemeColor
 import com.metrolist.music.ui.theme.MetrolistTheme
 import com.metrolist.music.ui.theme.extractThemeColor
@@ -569,6 +574,16 @@ class MainActivity : ComponentActivity() {
         val (selectedThemeColorInt) = rememberPreference(SelectedThemeColorKey, defaultValue = DefaultThemeColor.toArgb())
         val selectedThemeColor = Color(selectedThemeColorInt)
 
+        val animeModeEnabled by rememberPreference(AnimeModeEnabledKey, defaultValue = false)
+        val animeModeSelectedId by rememberPreference(AnimeModeSelectedThemeKey, defaultValue = "")
+        val activeAnimeTheme = remember(animeModeEnabled, animeModeSelectedId) {
+            if (animeModeEnabled) animeThemeById(animeModeSelectedId) else null
+        }
+        val (enableDynamicIcon) = rememberPreference(EnableDynamicIconKey, defaultValue = true)
+        LaunchedEffect(activeAnimeTheme?.id, enableDynamicIcon) {
+            IconUtils.setAnimeIcon(this@MainActivity, activeAnimeTheme?.id, enableDynamicIcon)
+        }
+
         val showChangelog = rememberSaveable { mutableStateOf(false) }
 
         var themeColor by rememberSaveable(stateSaver = ColorSaver) {
@@ -633,6 +648,7 @@ class MainActivity : ComponentActivity() {
             darkTheme = useDarkTheme,
             pureBlack = pureBlack,
             themeColor = themeColor,
+            animeTheme = activeAnimeTheme,
         ) {
             val currentDensity = LocalDensity.current
             val windowInfo = LocalWindowInfo.current

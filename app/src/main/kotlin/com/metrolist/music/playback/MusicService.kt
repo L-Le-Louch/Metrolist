@@ -183,6 +183,7 @@ import com.metrolist.music.extensions.metadata
 import com.metrolist.music.extensions.setOffloadEnabled
 import com.metrolist.music.extensions.toEnum
 import com.metrolist.music.extensions.toMediaItem
+import com.metrolist.music.extensions.toggleRepeatMode
 import com.metrolist.music.extensions.toPersistQueue
 import com.metrolist.music.extensions.toQueue
 import com.metrolist.music.lyrics.LyricsHelper
@@ -215,6 +216,7 @@ import com.metrolist.music.utils.reportException
 import com.metrolist.music.widget.MetrolistWidgetManager
 import com.metrolist.music.widget.MusicWidgetReceiver
 import com.metrolist.music.widget.PlaylistWidgetReceiver
+import com.metrolist.music.widget.QuickActionsWidgetReceiver
 import com.metrolist.music.ui.utils.resize
 import dagger.hilt.android.AndroidEntryPoint
 import kotlinx.coroutines.CancellationException
@@ -4174,6 +4176,24 @@ class MusicService :
             PlaylistWidgetReceiver.ACTION_PLAY_TARGET -> {
                 handlePlaylistWidgetPlay(intent)
             }
+
+            QuickActionsWidgetReceiver.ACTION_SHUFFLE -> {
+                player.shuffleModeEnabled = !player.shuffleModeEnabled
+                updateWidgetUI(player.isPlaying)
+            }
+
+            QuickActionsWidgetReceiver.ACTION_REPEAT -> {
+                player.toggleRepeatMode()
+                updateWidgetUI(player.isPlaying)
+            }
+
+            QuickActionsWidgetReceiver.ACTION_LIKE -> {
+                toggleLike()
+            }
+
+            QuickActionsWidgetReceiver.ACTION_UPDATE_QUICK_ACTIONS_WIDGET -> {
+                updateWidgetUI(player.isPlaying)
+            }
         }
 
         return super.onStartCommand(intent, flags, startId)
@@ -4442,6 +4462,8 @@ class MusicService :
                         isLiked = resolvedIsLiked,
                         duration = if (player.duration != C.TIME_UNSET) player.duration else 0,
                         currentPosition = player.currentPosition,
+                        shuffleModeEnabled = player.shuffleModeEnabled,
+                        repeatMode = player.repeatMode,
                     )
                 }
             } catch (e: Exception) {

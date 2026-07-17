@@ -145,6 +145,8 @@ import com.metrolist.music.constants.HideStatusBarOnFullscreenKey
 import com.metrolist.music.constants.KeepScreenOn
 import com.metrolist.music.constants.PlayerBackgroundStyle
 import com.metrolist.music.constants.PlayerBackgroundStyleKey
+import com.metrolist.music.constants.AnimeModeEnabledKey
+import com.metrolist.music.constants.AnimeModeSelectedThemeKey
 import com.metrolist.music.constants.PlayerButtonsStyle
 import com.metrolist.music.constants.PlayerButtonsStyleKey
 import com.metrolist.music.constants.PlayerHorizontalPadding
@@ -183,6 +185,7 @@ import com.metrolist.music.utils.dataStore
 import com.metrolist.music.utils.makeTimeString
 import com.metrolist.music.utils.rememberEnumPreference
 import com.metrolist.music.utils.rememberPreference
+import com.metrolist.music.utils.AnimeBackgroundStorage
 import com.metrolist.music.utils.safeDataStoreEdit
 import dagger.hilt.android.EntryPointAccessors
 import kotlinx.coroutines.Dispatchers
@@ -237,6 +240,15 @@ fun BottomSheetPlayer(
         key = PlayerBackgroundStyleKey,
         defaultValue = PlayerBackgroundStyle.DEFAULT,
     )
+    val animeModeEnabled by rememberPreference(AnimeModeEnabledKey, defaultValue = false)
+    val animeModeSelectedId by rememberPreference(AnimeModeSelectedThemeKey, defaultValue = "")
+    val animeBackgroundFile = remember(animeModeEnabled, animeModeSelectedId) {
+        if (animeModeEnabled && animeModeSelectedId.isNotEmpty()) {
+            AnimeBackgroundStorage.getBackground(context, animeModeSelectedId)
+        } else {
+            null
+        }
+    }
     val playerButtonsStyle by rememberEnumPreference(
         key = PlayerButtonsStyleKey,
         defaultValue = PlayerButtonsStyle.DEFAULT,
@@ -914,6 +926,22 @@ fun BottomSheetPlayer(
                     else -> {
                         PlayerBackgroundStyle.DEFAULT
                     }
+                }
+
+                // Anime Mode: layer the user-supplied background image on top of
+                // whichever background style is active above.
+                if (animeBackgroundFile != null) {
+                    AsyncImage(
+                        model = animeBackgroundFile,
+                        contentDescription = null,
+                        contentScale = ContentScale.Crop,
+                        modifier = Modifier.fillMaxSize(),
+                    )
+                    Box(
+                        modifier = Modifier
+                            .fillMaxSize()
+                            .background(Color.Black.copy(alpha = if (useDarkTheme) 0.55f else 0.25f)),
+                    )
                 }
             }
         },

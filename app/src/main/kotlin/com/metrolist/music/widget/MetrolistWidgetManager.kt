@@ -18,6 +18,7 @@ import android.graphics.RectF
 import android.graphics.Shader
 import android.os.Bundle
 import android.widget.RemoteViews
+import androidx.media3.common.Player
 import coil3.ImageLoader
 import coil3.request.ImageRequest
 import coil3.request.allowHardware
@@ -56,7 +57,9 @@ class MetrolistWidgetManager @Inject constructor(
         isPlaying: Boolean,
         isLiked: Boolean,
         duration: Long = 0,
-        currentPosition: Long = 0
+        currentPosition: Long = 0,
+        shuffleModeEnabled: Boolean = false,
+        repeatMode: Int = Player.REPEAT_MODE_OFF
     ) {
         val appWidgetManager = AppWidgetManager.getInstance(context)
 
@@ -110,6 +113,20 @@ class MetrolistWidgetManager @Inject constructor(
             }
         }
 
+        // Update quick actions widgets (shuffle / like / repeat shortcuts)
+        val quickActionsComponentName = ComponentName(context, QuickActionsWidgetReceiver::class.java)
+        val quickActionsWidgetIds = appWidgetManager.getAppWidgetIds(quickActionsComponentName)
+        if (quickActionsWidgetIds.isNotEmpty()) {
+            val quickActionsViews = createQuickActionsRemoteViews(
+                isLiked = isLiked,
+                shuffleModeEnabled = shuffleModeEnabled,
+                repeatMode = repeatMode
+            )
+            quickActionsWidgetIds.forEach { widgetId ->
+                appWidgetManager.updateAppWidget(widgetId, quickActionsViews)
+            }
+        }
+
         playlistWidgetManager.updateWidgets(
             title = title,
             artist = artist,
@@ -119,6 +136,50 @@ class MetrolistWidgetManager @Inject constructor(
             duration = duration,
             currentPosition = currentPosition,
         )
+    }
+
+    private fun createQuickActionsRemoteViews(
+        isLiked: Boolean,
+        shuffleModeEnabled: Boolean,
+        repeatMode: Int
+    ): RemoteViews {
+        val views = RemoteViews(context.packageName, R.layout.widget_quick_actions)
+
+        // Shuffle icon + content description
+        val shuffleIcon = if (shuffleModeEnabled) R.drawable.ic_widget_shuffle_on else R.drawable.ic_widget_shuffle_off
+        views.setImageViewResource(R.id.widget_quick_shuffle_button, shuffleIcon)
+        views.setContentDescription(
+            R.id.widget_quick_shuffle_button,
+            context.getString(if (shuffleModeEnabled) R.string.action_shuffle_off else R.string.action_shuffle_on)
+        )
+
+        // Like icon
+        val likeIcon = if (isLiked) R.drawable.ic_widget_heart_nav else R.drawable.ic_widget_heart_outline_nav
+        views.setImageViewResource(R.id.widget_quick_like_button, likeIcon)
+
+        // Repeat icon + content description - mirrors the in-app repeat cycle: OFF -> ALL -> ONE -> OFF
+        val repeatIcon = when (repeatMode) {
+            Player.REPEAT_MODE_ONE -> R.drawable.ic_widget_repeat_one_on
+            Player.REPEAT_MODE_ALL -> R.drawable.ic_widget_repeat_all_on
+            else -> R.drawable.ic_widget_repeat_off
+        }
+        views.setImageViewResource(R.id.widget_quick_repeat_button, repeatIcon)
+        views.setContentDescription(
+            R.id.widget_quick_repeat_button,
+            context.getString(
+                when (repeatMode) {
+                    Player.REPEAT_MODE_ONE -> R.string.repeat_mode_one
+                    Player.REPEAT_MODE_ALL -> R.string.repeat_mode_all
+                    else -> R.string.repeat_mode_off
+                }
+            )
+        )
+
+        views.setOnClickPendingIntent(R.id.widget_quick_shuffle_button, getQuickShuffleIntent())
+        views.setOnClickPendingIntent(R.id.widget_quick_like_button, getQuickLikeIntent())
+        views.setOnClickPendingIntent(R.id.widget_quick_repeat_button, getQuickRepeatIntent())
+
+        return views
     }
 
     private fun createRemoteViewsForSize(
@@ -445,6 +506,42 @@ class MetrolistWidgetManager @Inject constructor(
         return PendingIntent.getBroadcast(
             context,
             5,
+            intent,
+            PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE
+        )
+    }
+
+    private fun getQuickShuffleIntent(): PendingIntent {
+        val intent = Intent(context, QuickActionsWidgetReceiver::class.java).apply {
+            action = QuickActionsWidgetReceiver.ACTION_SHUFFLE
+        }
+        return PendingIntent.getBroadcast(
+            context,
+            6,
+            intent,
+            PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE
+        )
+    }
+
+    private fun getQuickLikeIntent(): PendingIntent {
+        val intent = Intent(context, QuickActionsWidgetReceiver::class.java).apply {
+            action = QuickActionsWidgetReceiver.ACTION_LIKE
+        }
+        return PendingIntent.getBroadcast(
+            context,
+            7,
+            intent,
+            PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE
+        )
+    }
+
+    private fun getQuickRepeatIntent(): PendingIntent {
+        val intent = Intent(context, QuickActionsWidgetReceiver::class.java).apply {
+            action = QuickActionsWidgetReceiver.ACTION_REPEAT
+        }
+        return PendingIntent.getBroadcast(
+            context,
+            8,
             intent,
             PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE
         )

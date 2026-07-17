@@ -1072,6 +1072,14 @@ fun AppearanceSettings(
                             onClick = { navController.navigate("settings/appearance/theme") },
                         ),
                     )
+                    add(
+                        Material3SettingsItem(
+                            icon = painterResource(R.drawable.palette),
+                            title = { Text(stringResource(R.string.anime_mode)) },
+                            description = { Text(stringResource(R.string.anime_mode_description)) },
+                            onClick = { navController.navigate("settings/appearance/anime_mode") },
+                        ),
+                    )
                 },
         )
 
